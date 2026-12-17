@@ -1,6 +1,6 @@
 from chonkie import RecursiveChunker
 
-from .common import get_model
+from .common import get_model, Chunk_text
 
 def chunk_text(text: str):
     model = get_model()
@@ -14,4 +14,10 @@ def chunk_text(text: str):
 
     chunks = chunker.chunk(text)
 
-    return chunks
+    return [
+        Chunk_text(
+            text=chunk.text,
+            chunk_id= chunk.id
+        )
+        for chunk in chunks
+    ]

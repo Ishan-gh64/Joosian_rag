@@ -1,7 +1,10 @@
+import json
 from typing import NamedTuple
 from functools import lru_cache
 
 from FlagEmbedding import BGEM3FlagModel
+
+from .constants import ENCODING, TOKENIZER_INFO_PATH
 
 @lru_cache
 def get_model():
@@ -14,7 +17,11 @@ def get_model():
 
     return model
 
-class Embeddings(NamedTuple):
-
+class Chunk_Embeddings(NamedTuple):
+    chunk_id: str
     dense_embedding: list[float]
     sparse_embedding: dict[int, float]
+
+class Chunk_text(NamedTuple):
+    text: str
+    chunk_id: str 

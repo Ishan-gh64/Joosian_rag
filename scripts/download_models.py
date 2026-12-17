@@ -1,6 +1,7 @@
 """Download BGE-M3 and save the embedding model and tokenizer under ./models.
 """
 
+import json
 import logging
 from pathlib import Path
 
