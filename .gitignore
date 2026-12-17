@@ -12,3 +12,6 @@ wheels/
 #models
 models/embeddings/*
 models/tokenizers/*
+
+# Secrets
+.env
