@@ -1,0 +1,1 @@
+A practice project to understand and implement the details of RAG and Agents.
