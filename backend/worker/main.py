@@ -1,7 +1,9 @@
 import asyncio
-from backend.config import get_settings, config_logger
+
+from backend.config import config_logger, get_settings
 from backend.infra.db import create_pool
 from backend.infra.tasks import app
+
 
 async def main():
     config_logger()

@@ -1,10 +1,12 @@
 from chonkie import RecursiveChunker
 
-from backend.domain.entities import Chunk_text
-from .constants import CHUNK_SIZE
+from backend.domain.entities import ChunkText
 from backend.infra.model import get_model
 
-def chunk_text(text: str) -> list[Chunk_text]:
+from .constants import CHUNK_SIZE
+
+
+def chunk_text(text: str) -> list[ChunkText]:
     model = get_model()
 
     tokenizer = model.tokenizer
@@ -17,7 +19,7 @@ def chunk_text(text: str) -> list[Chunk_text]:
     chunks = chunker.chunk(text)
 
     return [
-        Chunk_text(
+        ChunkText(
             text=chunk.text,
             chunk_id= chunk.id
         )

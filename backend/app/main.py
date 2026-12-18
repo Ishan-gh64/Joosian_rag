@@ -2,10 +2,11 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from backend.app.api import router
+from backend.config import config_logger, get_settings
 from backend.infra.db import create_pool
 from backend.infra.tasks import app as task_app
-from backend.config import get_settings, config_logger
-from backend.app.api import router
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):

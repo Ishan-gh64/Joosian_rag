@@ -1,10 +1,13 @@
 from pathlib import Path
+
 from psycopg import Connection
 
-from .parse import parse_file
+from backend.infra.db import store_chunk_vectors
+
 from .chunk import chunk_text
 from .embed import embed_chunks_text
-from backend.infra.db import store_chunk_vectors
+from .parse import parse_file
+
 
 def ingest_document(conn: Connection, file_path: Path):
     parsed_text = parse_file(file_path)

@@ -1,7 +1,7 @@
-from .settings import get_settings
 from .logger import config_logger
+from .settings import get_settings
 
 __all__ = [
-    "get_settings",
-    "config_logger"
+    "config_logger",
+    "get_settings"
 ]

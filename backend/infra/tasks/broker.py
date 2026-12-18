@@ -1,4 +1,5 @@
 from procrastinate import App, PsycopgConnector
+
 from backend.config.settings import get_settings
 
 settings = get_settings()

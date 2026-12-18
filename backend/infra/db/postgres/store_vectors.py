@@ -1,10 +1,11 @@
+from pgvector import SparseVector, Vector
 from psycopg import Connection
-from backend.application.ingest import Chunk_Embeddings
-from pgvector import Vector, SparseVector
 
+from backend.domain.entities import ChunkEmbeddings
 from backend.infra.model import TOKENIZER_VOCAB_SIZE
 
-def store_chunk_vectors(conn: Connection, chunks: list[Chunk_Embeddings]):
+
+def store_chunk_vectors(conn: Connection, chunks: list[ChunkEmbeddings]):
 
     records = [
         (

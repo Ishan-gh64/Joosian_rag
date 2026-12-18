@@ -1,6 +1,7 @@
 import logging
 import logging.config
 
+
 def config_logger():
     logging.config.dictConfig({
         "version":1,

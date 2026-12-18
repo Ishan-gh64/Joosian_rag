@@ -1,12 +1,12 @@
-import numpy as np
-
+from collections.abc import Iterable
 from functools import lru_cache
-from typing import Iterable
 
+import numpy as np
 from FlagEmbedding import BGEM3FlagModel
 
-from .constants import MODEL_PATH, BATCH_SIZE
-from .entities import Embedding
+from backend.domain import Embedding
+
+from .constants import BATCH_SIZE, MODEL_PATH
 
 
 @lru_cache

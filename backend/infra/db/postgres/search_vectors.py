@@ -1,7 +1,8 @@
+from pgvector import SparseVector, Vector
 from psycopg import Connection
-from pgvector import Vector, SparseVector
 
 from backend.infra.model import TOKENIZER_VOCAB_SIZE
+
 
 def dense_search(conn: Connection, dense_embedding: list[float], top_k: int) -> dict[str,int]:
     result = conn.execute("""

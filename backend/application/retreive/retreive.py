@@ -1,14 +1,16 @@
-from typing import Iterable, DefaultDict
+from collections import defaultdict
+from collections.abc import Iterable
+
 from psycopg import Connection
 
-from backend.infra.model import embed_text
 from backend.infra.db import dense_search, sparse_search
+from backend.infra.model import embed_text
 
 RRF_CONST = 60
 
 def _rrf(ranks_dicts: Iterable[dict[str, int]]) -> dict[str, float]:
 
-    scores: dict[str, float] = DefaultDict(float)
+    scores: dict[str, float] = defaultdict(float)
 
     for ranks_dict in ranks_dicts:
         for chunk_id, rank in ranks_dict.items():
