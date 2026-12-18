@@ -1,8 +1,8 @@
 from typing import Iterable, DefaultDict
 from psycopg import Connection
 
-from app.model import embed_text
-from app.infra import dense_search, sparse_search
+from backend.app.model import embed_text
+from backend.app.infra import dense_search, sparse_search
 
 RRF_CONST = 60
 

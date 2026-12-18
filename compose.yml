@@ -1,20 +1,50 @@
+x-database-env: &database-env
+  DATABASE_URL: postgresql://${POSTGRES_USER:?set in .env}:${POSTGRES_PASSWORD:?set in .env}@postgres:5432/${POSTGRES_DB_NAME:?set in .env}
+
 services:
-  app:
+
+  download_models:
     build: .
+    image: agentrag:latest
+    command: ["python", "scripts/download_models.py"]
+    volumes:
+      - model_data:/workspace/models
+
+  migrate:
+    build: .
+    image: agentrag:latest
+    command: ["alembic", "upgrade", "head"]
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER:?set in .env}:${POSTGRES_PASSWORD:?set in .env}@postgres:5432/${POSTGRES_DB:?set in .env}
+      <<: *database-env
     depends_on:
       postgres:
         condition: service_healthy
+
+  api:
+    build: .
+    image: agentrag:latest
+    environment:
+      <<: *database-env
+    command: ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    volumes:
+      - model_data:/workspace/models:ro
+      - ./storage:/workspace/storage
+    depends_on:
+      download_models:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
 
   postgres:
     image: pgvector/pgvector:pg17
     environment:
       POSTGRES_USER: ${POSTGRES_USER:?set in .env}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
-      POSTGRES_DB: ${POSTGRES_DB:?set in .env}
-    ports:
-      - "${POSTGRES_PORT:-5432}:5432"
+      POSTGRES_DB: ${POSTGRES_DB_NAME:?set in .env}
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -22,6 +52,23 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+  worker:
+    build: .
+    image: agentrag:latest
+    command: ["python", "-m", "backend.worker.main"]
+    environment:
+      <<: *database-env
+    volumes:
+      - model_data:/workspace/models:ro
+      - ./storage:/workspace/storage
+    depends_on:
+      download_models:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
 
 volumes:
   pgdata:
+  model_data:

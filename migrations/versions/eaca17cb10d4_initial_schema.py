@@ -24,7 +24,7 @@ def upgrade() -> None:
 
     op.execute("""
         CREATE TABLE embeddings (
-        id BIGINT BIGSERIAL PRIMARY KEY,
+        id BIGSERIAL PRIMARY KEY,
         chunk_id TEXT NOT NULL,
         dense_embedding VECTOR(1024),
         sparse_embedding SPARSEVEC(250002)

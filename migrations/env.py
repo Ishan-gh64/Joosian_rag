@@ -5,9 +5,18 @@ from sqlalchemy import pool
 
 from alembic import context
 
+from backend.app.config import get_settings
+
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
+
+# Use the same DATABASE_URL as the app. SQLAlchemy needs the psycopg (v3)
+# driver named explicitly; plain "postgresql://" would look for psycopg2.
+database_url = get_settings().database_url
+if database_url.startswith("postgresql://"):
+    database_url = database_url.replace("postgresql://", "postgresql+psycopg://", 1)
+config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.

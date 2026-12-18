@@ -9,16 +9,19 @@ ENV UV_COMPILE_BYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PATH="/app/.venv/bin:$PATH"
 
-WORKDIR /app
+WORKDIR /workspace
 
 RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,source=uv.lock,target=uv.lock \
     --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
     uv sync --locked --no-install-project --no-dev
 
-COPY scripts/download_models.py scripts/download_models.py
-RUN python scripts/download_models.py
+COPY ./scripts/download_models.py ./scripts/download_models.py
 
-COPY . .
+COPY ./backend ./backend
 
-CMD ["python", "main.py"]
+COPY ./alembic.ini ./alembic.ini
+
+COPY ./migrations ./migrations
+
+CMD ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000"]

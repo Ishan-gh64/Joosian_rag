@@ -2,7 +2,7 @@ from chonkie import RecursiveChunker
 
 from .entities import Chunk_text
 from .constants import CHUNK_SIZE
-from app.model import get_model
+from backend.app.model import get_model
 
 def chunk_text(text: str) -> list[Chunk_text]:
     model = get_model()

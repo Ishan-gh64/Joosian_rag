@@ -2,8 +2,9 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from app.infra import create_pool
-from app.config import get_settings
+from backend.app.infra import create_pool
+from backend.app.config import get_settings
+from backend.app.api import router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -21,6 +22,8 @@ def create_app(setting) -> FastAPI:
         lifespan=lifespan
     )
     app.state.setting = setting
+
+    app.include_router(router, prefix="/api/v1")
 
     return app
 
