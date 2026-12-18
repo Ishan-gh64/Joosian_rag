@@ -13,5 +13,8 @@ wheels/
 models/embeddings/*
 models/tokenizers/*
 
+#storage
+storage/uploads/*
+
 # Secrets
 .env
