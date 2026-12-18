@@ -1,7 +1,7 @@
 from collections.abc import Iterable
 
-from .entities import Chunk_text, Chunk_Embeddings
-from backend.app.model import embed_text_batch
+from ...domain.entities import Chunk_text, Chunk_Embeddings
+from backend.infra.model import embed_text_batch
 
 
 def embed_chunks_text(chunks: Iterable[Chunk_text]) -> list[Chunk_Embeddings]:

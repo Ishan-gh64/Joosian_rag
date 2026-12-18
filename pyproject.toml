@@ -13,6 +13,7 @@ dependencies = [
     "markitdown[docx]>=0.1.10",
     "numpy>=2.4.6",
     "pgvector>=0.5.1",
+    "procrastinate[alembic,psycopg]>=3.12.0",
     "psycopg[binary,pool]>=3.3.10",
     "pydantic-settings>=2.16.4",
     "python-multipart>=0.0.36",

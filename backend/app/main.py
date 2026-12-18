@@ -2,8 +2,9 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from backend.app.infra import create_pool
-from backend.app.config import get_settings, config_logger
+from backend.infra.db import create_pool
+from backend.infra.tasks import app as task_app
+from backend.config import get_settings, config_logger
 from backend.app.api import router
 
 @asynccontextmanager
@@ -11,7 +12,8 @@ async def lifespan(app: FastAPI):
     database_url = app.state.setting.database_url
     app.state.pool = create_pool(database_url)
 
-    yield
+    async with task_app.open_async():
+        yield
 
     app.state.pool.close()
 
