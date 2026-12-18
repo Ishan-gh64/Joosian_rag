@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from backend.app.infra import create_pool
-from backend.app.config import get_settings
+from backend.app.config import get_settings, config_logger
 from backend.app.api import router
 
 @asynccontextmanager
@@ -28,4 +28,5 @@ def create_app(setting) -> FastAPI:
     return app
 
 setting = get_settings()
+config_logger()
 app = create_app(setting)
