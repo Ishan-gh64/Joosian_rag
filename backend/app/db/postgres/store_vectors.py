@@ -1,29 +1,29 @@
-from psycopg_pool import ConnectionPool
-from app.ingest.common import Chunk_Embeddings
+from psycopg import Connection
+from backend.app.ingest import Chunk_Embeddings
 from pgvector import Vector, SparseVector
 
-VOCAB_SIZE = 250002
+from app.model import TOKENIZER_VOCAB_SIZE
 
-def store_chunk_vectors(pool: ConnectionPool, chunks: list[Chunk_Embeddings]):
+def store_chunk_vectors(conn: Connection, chunks: list[Chunk_Embeddings]):
 
     records = [
         (
             chunk_id,
             Vector(dense_embedding),
-            SparseVector(sparse_embedding, VOCAB_SIZE)
+            SparseVector(sparse_embedding, TOKENIZER_VOCAB_SIZE)
         )
         for chunk_id, dense_embedding, sparse_embedding in chunks
     ]
 
-    with pool.connection() as conn, conn.cursor() as cur:
+    with conn.cursor() as cur:
         cur.executemany(
             """
             INSERT INTO embeddings (
-            chunk_id,
-            dense_embedding,
-            sparse_embedding
-        )
-        VALUES (%s, %s, %s)
+                chunk_id,
+                dense_embedding,
+                sparse_embedding
+            )
+            VALUES (%s, %s, %s)
         """,
         records
         )

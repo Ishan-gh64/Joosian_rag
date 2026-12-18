@@ -1,0 +1,29 @@
+from typing import Iterable, DefaultDict
+from psycopg import Connection
+
+from app.model import embed_text
+from app.db import dense_search, sparse_search
+
+RRF_CONST = 60
+
+def _rrf(ranks_dicts: Iterable[dict[str, int]]) -> dict[str, float]:
+
+    scores: dict[str, float] = DefaultDict(float)
+
+    for ranks_dict in ranks_dicts:
+        for chunk_id, rank in ranks_dict.items():
+            scores[chunk_id] += 1/(RRF_CONST+rank)
+
+    return dict(
+        sorted(scores.items(), key=lambda item: item[1], reverse=True)
+    )
+
+def retreive_chunk_ids(conn :Connection, query: str, top_k: int):
+    embedded_text = embed_text(query)
+
+    dense_results: dict[str, int] = dense_search(conn, embedded_text.dense_embedding, top_k)
+    sparse_results: dict[str, int] = sparse_search(conn, embedded_text.sparse_embedding, top_k)
+
+    rrf_results: dict[str, float] = _rrf((dense_results, sparse_results,))
+
+    return list(rrf_results)[:top_k]    

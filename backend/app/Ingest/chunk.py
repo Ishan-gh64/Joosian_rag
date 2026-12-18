@@ -1,15 +1,17 @@
 from chonkie import RecursiveChunker
 
-from .common import get_model, Chunk_text
+from .entities import Chunk_text
+from .constants import CHUNK_SIZE
+from app.model import get_model
 
-def chunk_text(text: str):
+def chunk_text(text: str) -> list[Chunk_text]:
     model = get_model()
 
     tokenizer = model.tokenizer
 
     chunker = RecursiveChunker(
         tokenizer=tokenizer,
-        chunk_size = 512
+        chunk_size = CHUNK_SIZE
     )
 
     chunks = chunker.chunk(text)
