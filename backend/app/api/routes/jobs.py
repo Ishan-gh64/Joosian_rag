@@ -1,18 +1,12 @@
 from fastapi import APIRouter, HTTPException
 
-from backend.infra.tasks import app as task_app
+from backend.infra.tasks.client import get_job
 
 router = APIRouter(prefix="/jobs", tags=["Jobs"])
 
-router.get("/{job_id}")
+@router.get("/{job_id}")
 async def job_status(job_id: int):
-    jobs = await task_app.job_manager.list_jobs_async(id=job_id)
-
-    
-    if not jobs:
-        raise HTTPException(status_code=404, detail="Job not found")
-
-    job = next(iter(jobs), None)
+    job = await get_job(job_id)
 
     if job is None:
         raise HTTPException(status_code=404, detail="Job not found")
