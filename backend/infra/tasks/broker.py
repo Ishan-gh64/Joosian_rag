@@ -7,6 +7,5 @@ app = App(
     connector=PsycopgConnector(
         conninfo=settings.database_url
     ),
-    import_paths=["backend.worker.tasks"]
 )
 

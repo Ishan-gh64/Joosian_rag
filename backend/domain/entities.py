@@ -1,4 +1,4 @@
-from typing import NamedTuple
+from typing import NamedTuple, BinaryIO
 
 
 class ChunkEmbeddings(NamedTuple):
@@ -13,3 +13,7 @@ class ChunkText(NamedTuple):
 class Embedding(NamedTuple):
     dense_embedding: list[float]
     sparse_embedding: dict[int, float]
+
+class DocumentFile(NamedTuple):
+    file_name: str | None
+    file_content: BinaryIO

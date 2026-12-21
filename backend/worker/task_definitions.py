@@ -3,13 +3,13 @@ from pathlib import Path
 from procrastinate import JobContext
 
 from backend.application.ingest import ingest_document
-from backend.infra.tasks.broker import app
+from backend.infra.tasks import app, TASK_NAME, TASK_QUEUE
 
 RETRIES_COUNT = 3
 
 @app.task(
-        name="process_document",
-        queue="ingest_documents",
+        name=TASK_NAME,
+        queue=TASK_QUEUE,
         retry=RETRIES_COUNT,
         pass_context=True
     )

@@ -1,8 +1,9 @@
 import asyncio
 
+import backend.worker.task_definitions  # noqa: F401
 from backend.config import config_logger, get_settings
 from backend.infra.db import create_pool
-from backend.infra.tasks import app
+from backend.infra.tasks import app, TASK_QUEUE
 
 
 async def main():
@@ -12,7 +13,7 @@ async def main():
     try:
         async with app.open_async():
             await app.run_worker_async(
-                queues=["ingest_documents"],
+                queues=[TASK_QUEUE],
                 additional_context={"pool": pool}
             )
     finally:
