@@ -2,6 +2,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from backend.domain.entities import DocumentFile
+
 from .constants import STORAGE_PATH
 
 FILE_CHUNK_SIZE = 1024*1024

@@ -2,9 +2,10 @@ from typing import Annotated
 
 from fastapi import APIRouter, File, UploadFile
 
+from backend.application.tasks import defer_task
 from backend.domain.entities import DocumentFile
 from backend.infra.storage import store_file
-from backend.infra.tasks import app as task_app, TASK_NAME, TASK_QUEUE
+from backend.infra.tasks import TASK_NAME, TASK_QUEUE
 
 router = APIRouter(prefix="/documents", tags=["Documents"])
 
@@ -19,10 +20,7 @@ async def upload_documents(
         doc = DocumentFile(file_name=f.filename, file_content=f.file)
         document_id, file_path = await store_file(doc)
 
-        job_id = await task_app.configure_task(
-            name= TASK_NAME,
-            queue= TASK_QUEUE
-        ).defer_async(file_path=str(file_path))
+        job_id = defer_task(TASK_NAME, TASK_QUEUE, document_id=str(document_id), file_path=str(file_path))
 
         results.append({"document_id": document_id, "job_id": job_id})
 
