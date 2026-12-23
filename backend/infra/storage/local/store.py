@@ -3,14 +3,16 @@ from uuid import uuid4
 
 from backend.domain.entities import DocumentFile
 
-from .constants import STORAGE_PATH
+from config import get_settings
 
 FILE_CHUNK_SIZE = 1024*1024
 
 async def store_file(file: DocumentFile) -> tuple[str,Path]:
     document_id = str(uuid4())
 
-    storage_path = Path(STORAGE_PATH)
+    settings = get_settings()
+
+    storage_path = Path(settings.storage_path.resolve())
 
     document_dir = storage_path / document_id
 

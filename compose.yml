@@ -1,6 +1,9 @@
 x-database-env: &database-env
   DATABASE_URL: postgresql://${POSTGRES_USER:?set in .env}:${POSTGRES_PASSWORD:?set in .env}@postgres:5432/${POSTGRES_DB_NAME:?set in .env}
 
+x-storage-env: &storage-env
+  STORAGE_PATH: /workspace/storage/uploads
+
 services:
 
   download_models:
@@ -24,7 +27,7 @@ services:
     build: .
     image: agentrag:latest
     environment:
-      <<: *database-env
+      <<: [*database-env, *storage-env]
     command: ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000"]
     ports:
       - "8000:8000"
@@ -57,7 +60,7 @@ services:
     image: agentrag:latest
     command: ["python", "-m", "backend.worker.main"]
     environment:
-      <<: *database-env
+      <<: [*database-env, *storage-env]
     volumes:
       - model_data:/workspace/models:ro
       - ./storage:/workspace/storage

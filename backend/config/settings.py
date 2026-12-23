@@ -1,4 +1,5 @@
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -14,6 +15,7 @@ class Settings(BaseSettings):
     )
 
     database_url: str
+    storage_path: Path = Path("storage/uploads")
 
 @lru_cache
 def get_settings() -> Settings:
