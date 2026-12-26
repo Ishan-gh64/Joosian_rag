@@ -6,8 +6,6 @@ from uuid import UUID
 from psycopg import Connection
 from psycopg.types.json import Jsonb
 
-from backend.infra.storage.local.constants import STORAGE_PATH
-
 
 def _hash_file(file: Path) -> str:
     with file.open("rb") as f:
@@ -16,11 +14,12 @@ def _hash_file(file: Path) -> str:
 
 def store_file_metadata(
         conn: Connection,
+        storage_path: str,
         document_id: UUID,
         file_path: Path,
         original_name: str | None
     ) -> UUID:
-    file_key = file_path.relative_to(STORAGE_PATH).as_posix()
+    file_key = file_path.relative_to(storage_path).as_posix()
     mime_type = guess_type(original_name)[0] if original_name else None
     content_hash = _hash_file(file_path)
     metadata = {

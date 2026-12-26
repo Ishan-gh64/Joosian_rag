@@ -16,6 +16,7 @@ class Settings(BaseSettings):
 
     database_url: str
     storage_path: Path = Path("storage/uploads")
+    llm_model: str
 
 @lru_cache
 def get_settings() -> Settings:

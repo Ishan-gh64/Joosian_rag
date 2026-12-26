@@ -11,7 +11,7 @@ from backend.infra.tasks import app as task_app
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    database_url = app.state.setting.database_url
+    database_url = app.state.settings.database_url
     app.state.pool = create_pool(database_url)
     app.state.model = get_model()
 
@@ -26,7 +26,7 @@ def create_app(setting, router) -> FastAPI:
         title="A RAG agent",
         lifespan=lifespan
     )
-    app.state.setting = setting
+    app.state.settings = setting
 
     app.include_router(router, prefix="/api/v1")
 

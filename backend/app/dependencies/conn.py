@@ -8,5 +8,5 @@ def get_connection(
         request: Request
 ) -> Iterator[Connection]:
 
-    with request.app.state.pool.acquire() as conn:
+    with request.app.state.pool.connection() as conn:
         yield conn

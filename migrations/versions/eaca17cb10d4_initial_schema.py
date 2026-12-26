@@ -36,6 +36,7 @@ def upgrade() -> None:
         CREATE TABLE embeddings (
             chunk_id UUID PRIMARY KEY,
             document_id UUID REFERENCES documents(document_id) ON DELETE CASCADE,
+            chunk_text TEXT NOT NULL,
             chunk_index INT NOT NULL,
             start_char INT, end_char INT, token_count INT,
             page_number INT,

@@ -1,9 +1,8 @@
 from pathlib import Path
 from uuid import uuid4
 
+from backend.config import get_settings
 from backend.domain.entities import DocumentFile
-
-from config import get_settings
 
 FILE_CHUNK_SIZE = 1024*1024
 

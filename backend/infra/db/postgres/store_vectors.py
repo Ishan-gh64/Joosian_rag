@@ -13,6 +13,7 @@ def store_chunk_vectors(conn: Connection, document_id: UUID, chunks: list[ChunkE
         (
             chunk.chunk_id,
             document_id,
+            chunk.text,
             chunk.chunk_index,
             chunk.start_char,
             chunk.end_char,
@@ -34,6 +35,7 @@ def store_chunk_vectors(conn: Connection, document_id: UUID, chunks: list[ChunkE
             INSERT INTO embeddings (
                 chunk_id,
                 document_id,
+                chunk_text,
                 chunk_index,
                 start_char,
                 end_char,
@@ -43,7 +45,7 @@ def store_chunk_vectors(conn: Connection, document_id: UUID, chunks: list[ChunkE
                 dense_embedding,
                 sparse_embedding
             )
-            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
             """,
             records
         )

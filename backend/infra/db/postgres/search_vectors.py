@@ -1,10 +1,12 @@
+from uuid import UUID
+
 from pgvector import SparseVector, Vector
 from psycopg import Connection
 
 from backend.infra.model import TOKENIZER_VOCAB_SIZE
 
 
-def dense_search(conn: Connection, dense_embedding: list[float], top_k: int) -> dict[str,int]:
+def dense_search(conn: Connection, dense_embedding: list[float], top_k: int) -> dict[UUID, int]:
     result = conn.execute("""
         SELECT 
             chunk_id
@@ -20,7 +22,7 @@ def dense_search(conn: Connection, dense_embedding: list[float], top_k: int) -> 
         for rank, (chunk_id,) in enumerate(result)
     }
 
-def sparse_search(conn: Connection, sparse_embedding: dict[int, float], top_k: int) -> dict[str,int]:
+def sparse_search(conn: Connection, sparse_embedding: dict[int, float], top_k: int) -> dict[UUID, int]:
 
     result = conn.execute("""
         SELECT
