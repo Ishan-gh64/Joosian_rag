@@ -1,11 +1,11 @@
 from collections import defaultdict
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from uuid import UUID
 
 from psycopg import Connection
 
+from backend.domain.entities import Embedding
 from backend.infra.db.postgres.search_vectors import dense_search, sparse_search
-from backend.infra.model.embedding import embed_text
 
 RRF_CONST = 60
 
@@ -21,7 +21,12 @@ def _rrf(ranks_dicts: Iterable[dict[UUID, int]]) -> dict[UUID, float]:
         sorted(scores.items(), key=lambda item: item[1], reverse=True)
     )
 
-def retreive_chunk_ids(conn :Connection, query: str, top_k: int) -> list[UUID]:
+def retreive_chunk_ids(
+        conn: Connection,
+        embed_text: Callable[[str], Embedding],
+        query: str,
+        top_k: int
+    ) -> list[UUID]:
     embedded_text = embed_text(query)
 
     dense_results: dict[UUID, int] = dense_search(conn, embedded_text.dense_embedding, top_k)

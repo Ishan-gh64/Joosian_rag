@@ -20,18 +20,16 @@ def get_model():
 
     return model
 
-def embed_text(text: str) -> Embedding:
+def embed_text(model: BGEM3FlagModel, text: str) -> Embedding:
     """Embed a single text string into dense and sparse vectors."""
-    return embed_text_batch([text])[0]
+    return embed_text_batch(model, [text])[0]
 
 
-def embed_text_batch(text_list: Iterable[str]) -> list[Embedding]:
+def embed_text_batch(model: BGEM3FlagModel, text_list: Iterable[str]) -> list[Embedding]:
     """Embed an iterable of text strings into dense and sparse vectors."""
     texts = list(text_list)
     if not texts:
         return []
-
-    model = get_model()
 
     embedded_texts = model.encode(
         texts,
