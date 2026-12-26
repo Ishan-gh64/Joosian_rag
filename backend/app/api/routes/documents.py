@@ -3,9 +3,9 @@ from typing import Annotated
 from fastapi import APIRouter, File, UploadFile
 
 from backend.domain.entities import DocumentFile
-from backend.infra.storage import store_file
-from backend.infra.tasks import TASK_NAME, TASK_QUEUE
+from backend.infra.storage.local.store import store_file
 from backend.infra.tasks.client import defer_task
+from backend.infra.tasks.constants import TASK_NAME, TASK_QUEUE
 
 router = APIRouter(prefix="/documents", tags=["Documents"])
 

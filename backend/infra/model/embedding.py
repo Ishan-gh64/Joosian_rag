@@ -4,7 +4,7 @@ from functools import lru_cache
 import numpy as np
 from FlagEmbedding import BGEM3FlagModel
 
-from backend.domain import Embedding
+from backend.domain.entities import Embedding
 
 from .constants import BATCH_SIZE, MODEL_PATH
 

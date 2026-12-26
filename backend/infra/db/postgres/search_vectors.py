@@ -3,7 +3,7 @@ from uuid import UUID
 from pgvector import SparseVector, Vector
 from psycopg import Connection
 
-from backend.infra.model import TOKENIZER_VOCAB_SIZE
+from backend.infra.model.constants import TOKENIZER_VOCAB_SIZE
 
 
 def dense_search(conn: Connection, dense_embedding: list[float], top_k: int) -> dict[UUID, int]:

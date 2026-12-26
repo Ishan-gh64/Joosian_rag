@@ -1,10 +1,12 @@
 import asyncio
 
 import backend.worker.task_definitions  # noqa: F401
-from backend.config import config_logger, get_settings
-from backend.infra.db import create_pool
-from backend.infra.model import embed_text_batch, get_model
-from backend.infra.tasks import TASK_QUEUE, app
+from backend.config.logger import config_logger
+from backend.config.settings import get_settings
+from backend.infra.db.postgres.connection import create_pool
+from backend.infra.model.embedding import embed_text_batch, get_model
+from backend.infra.tasks.broker import app
+from backend.infra.tasks.constants import TASK_QUEUE
 
 # do not remove, supplies the task definations
 

@@ -4,8 +4,8 @@ from uuid import UUID
 
 from psycopg import Connection
 
-from backend.infra.db import dense_search, sparse_search
-from backend.infra.model import embed_text
+from backend.infra.db.postgres.search_vectors import dense_search, sparse_search
+from backend.infra.model.embedding import embed_text
 
 RRF_CONST = 60
 

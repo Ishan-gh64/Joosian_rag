@@ -4,8 +4,8 @@ from uuid import UUID
 
 from psycopg import Connection
 
-from backend.domain import Embedding
-from backend.infra.db import store_chunk_vectors
+from backend.domain.entities import Embedding
+from backend.infra.db.postgres.store_vectors import store_chunk_vectors
 from backend.services.ingest.chunk import chunk_text
 from backend.services.ingest.embed import embed_chunks_text
 from backend.services.ingest.parse import parse_file

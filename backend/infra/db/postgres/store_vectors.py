@@ -4,7 +4,7 @@ from pgvector import SparseVector, Vector
 from psycopg import Connection
 
 from backend.domain.entities import ChunkEmbeddings
-from backend.infra.model import TOKENIZER_VOCAB_SIZE
+from backend.infra.model.constants import TOKENIZER_VOCAB_SIZE
 
 
 def store_chunk_vectors(conn: Connection, document_id: UUID, chunks: list[ChunkEmbeddings]):

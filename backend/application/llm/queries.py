@@ -2,10 +2,10 @@ from asyncio import to_thread
 
 from psycopg import Connection
 
-from backend.application.retreive import retreive_chunk_ids
-from backend.domain import ChunkText
-from backend.infra.agent import get_reply
-from backend.infra.db import get_chunk_text
+from backend.application.retreive.retreive import retreive_chunk_ids
+from backend.domain.entities import ChunkText
+from backend.infra.agent.ask import get_reply
+from backend.infra.db.postgres.search_chunks import get_chunk_text
 
 TOP_K = 3
 

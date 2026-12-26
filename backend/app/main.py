@@ -2,11 +2,12 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from backend.app.api import router
-from backend.config import config_logger, get_settings
-from backend.infra.db import create_pool
-from backend.infra.model import get_model
-from backend.infra.tasks import app as task_app
+from backend.app.api.router import router
+from backend.config.logger import config_logger
+from backend.config.settings import get_settings
+from backend.infra.db.postgres.connection import create_pool
+from backend.infra.model.embedding import get_model
+from backend.infra.tasks.broker import app as task_app
 
 
 @asynccontextmanager

@@ -3,7 +3,7 @@ from uuid import UUID
 from psycopg import Connection
 from psycopg.rows import class_row
 
-from backend.domain import ChunkText
+from backend.domain.entities import ChunkText
 
 
 def get_chunk_text(conn: Connection, chunk_ids: list[UUID]) -> list[ChunkText]:

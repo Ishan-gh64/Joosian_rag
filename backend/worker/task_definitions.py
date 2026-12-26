@@ -3,8 +3,9 @@ from uuid import UUID
 
 from procrastinate import JobContext
 
-from backend.application.ingest import ingest_document
-from backend.infra.tasks import TASK_NAME, TASK_QUEUE, app
+from backend.application.ingest.ingest_document import ingest_document
+from backend.infra.tasks.broker import app
+from backend.infra.tasks.constants import TASK_NAME, TASK_QUEUE
 
 RETRIES_COUNT = 3
 
