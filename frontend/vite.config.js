@@ -6,7 +6,8 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
-      "/api": "http://localhost:8000",
+      // 127.0.0.1 rather than localhost: Docker Desktop on Windows can stall IPv6 connections.
+      "/api": "http://127.0.0.1:8000",
     },
   },
 });
